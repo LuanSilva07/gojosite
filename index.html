@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="escuro">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport: faz o site se ajustar à tela do celular (obrigatório p/ responsividade) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Site de fã sobre Satoru Gojo, o feiticeiro mais forte de Jujutsu Kaisen.">
+  <title>Satoru Gojo | O mais forte</title>
+  <link rel="icon" type="image/x-icon" href="./IMG/Mystic_Blue.png">
+
+  <!-- Fontes do Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Shippori+Mincho:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS da biblioteca AOS (animações ao rolar a página) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+
+  <!-- Nosso CSS (vem DEPOIS, para poder sobrescrever o resto) -->
+  <link rel="stylesheet" href="./CSS/style.css">
+</head>
+<body>
+
+  <!-- ========== BLOCO 1: CABEÇALHO + MENU ========== -->
+  <header class="cabecalho">
+    <a href="index.html" class="logo">Satoru Gojo</a>
+
+    <!-- Botão hambúrguer: só aparece no celular -->
+    <button class="btn-menu" id="btnMenu" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="menu" id="menu">
+      <a href="index.html" class="ativo">Início</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+      <button class="btn-tema" id="btnTema" aria-label="Alternar tema claro e escuro">Tema</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ========== BLOCO 2: HERO (primeira tela) ========== -->
+    <section class="hero">
+      <div class="hero-texto" data-aos="fade-right">
+        <p class="subtitulo">Jujutsu Kaisen</p>
+        <h1>Satoru Gojo</h1>
+        <p>O feiticeiro mais forte do mundo jujutsu. Professor na Escola Técnica de Jujutsu de Tóquio, dono dos Seis Olhos e da técnica Ilimitado.</p>
+        <div class="botoes">
+          <a href="sobre.html#tecnicas" class="btn btn-principal">Ver as técnicas</a>
+          <a href="contato.html" class="btn btn-secundario">Fale comigo</a>
+        </div>
+      </div>
+
+      <!-- Olho dos Seis Olhos desenhado em SVG (código, sem imagem = carrega rápido) -->
+      <div class="hero-olho" data-aos="zoom-in" data-aos-delay="200">
+        <svg class="olho-svg" id="olhoSvg" viewBox="0 0 300 200" role="img" aria-label="Olho azul dos Seis Olhos de Gojo">
+          <defs>
+            <!-- Degradê da íris: centro claro, borda azul escura -->
+            <radialGradient id="gradIris" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#e8fbff"/>
+              <stop offset="35%" stop-color="#4cc9ff"/>
+              <stop offset="100%" stop-color="#0a4d9c"/>
+            </radialGradient>
+            <!-- Recorte: tudo que sair do formato do olho fica escondido -->
+            <clipPath id="formaOlho">
+              <path d="M10 100 Q150 -10 290 100 Q150 210 10 100 Z"/>
+            </clipPath>
+          </defs>
+
+          <g class="pisca">
+            <!-- Parte branca do olho -->
+            <path d="M10 100 Q150 -10 290 100 Q150 210 10 100 Z" fill="#eaf6ff"/>
+
+            <g clip-path="url(#formaOlho)">
+              <!-- Tudo dentro deste grupo "iris" se move com o mouse (JavaScript) -->
+              <g id="iris">
+                <circle class="iris-luz" cx="150" cy="100" r="52" fill="url(#gradIris)"/>
+                <circle class="anel" cx="150" cy="100" r="42" fill="none" stroke="#e8fbff" stroke-width="2" stroke-dasharray="6 10"/>
+                <circle cx="150" cy="100" r="17" fill="#031024"/>
+                <circle cx="139" cy="88" r="7" fill="#ffffff"/>
+                <circle cx="162" cy="110" r="3.5" fill="#ffffff"/>
+              </g>
+            </g>
+
+            <!-- Cílios de cima (grossos) e pálpebra de baixo (fina) -->
+            <path class="cilios" d="M10 100 Q150 -10 290 100"/>
+            <path class="palpebra" d="M10 100 Q150 210 290 100"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ========== BLOCO 3: CARDS ========== -->
+    <section class="secao">
+      <h2 data-aos="fade-up">Por que ele é o mais forte?</h2>
+      <div class="grade">
+        <article class="card" data-aos="fade-up">
+          <h3>Seis Olhos</h3>
+          <p>Percebe a energia amaldiçoada em detalhes mínimos e quase não gasta energia para usar suas técnicas.</p>
+        </article>
+        <article class="card" data-aos="fade-up" data-aos-delay="150">
+          <h3>Infinito</h3>
+          <p>Uma barreira invisível que faz qualquer ataque nunca chegar até ele.</p>
+        </article>
+        <article class="card" data-aos="fade-up" data-aos-delay="300">
+          <h3>Professor</h3>
+          <p>Quer formar uma nova geração de feiticeiros fortes para mudar o mundo jujutsu.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== BLOCO 4: DEMO INTERATIVA (JavaScript) ========== -->
+    <section class="secao secao-roxo">
+      <h2 data-aos="fade-up">Roxo Imaginário</h2>
+      <p data-aos="fade-up">Clique no botão para juntar o Azul e o Vermelho.</p>
+
+      <img src="./IMG/Gojo_Entre Energias_Azul_Vermelha.png" alt="">
+
+      <div class="palco" id="palco" data-aos="zoom-in">
+        <div class="orb azul"></div>
+        <div class="orb vermelho"></div>
+        <div class="orb roxo"></div>
+      </div>
+
+      <button class="btn btn-principal" id="btnRoxo">Juntar Azul + Vermelho</button>
+    </section>
+
+    <!-- ========== BLOCO 5: CHAMADA FINAL (CTA) ========== -->
+    <section class="cta" data-aos="fade-up">
+      <h2>Quer trocar ideia sobre o Gojo?</h2>
+      <p>Mande sua teoria, sugestão ou elogio pelo formulário.</p>
+      <a href="contato.html" class="btn btn-principal">Enviar mensagem</a>
+    </section>
+  </main>
+
+  <!-- ========== BLOCO 6: RODAPÉ ========== -->
+  <footer class="rodape">
+    <div>
+      <strong>Satoru Gojo Fã Site</strong>
+      <p>Projeto de curso feito por Luan.</p>
+    </div>
+    <div>
+      <strong>Links</strong>
+      <a href="index.html">Início</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+    </div>
+    <div>
+      <strong>Redes</strong>
+      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <p class="legal">Site feito por fã, sem fins lucrativos. Satoru Gojo e Jujutsu Kaisen pertencem a Gege Akutami, Shueisha e MAPPA.</p>
+  </footer>
+
+  <!-- ========== BANNER DE COOKIES ========== -->
+  <div class="cookies" id="cookies" hidden>
+    <p>Usamos cookies para lembrar o tema que você escolheu. Aceita?</p>
+    <div>
+      <button class="btn btn-principal" id="aceitar">Aceitar</button>
+      <button class="btn btn-secundario" id="recusar">Recusar</button>
+    </div>
+  </div>
+
+  <!-- Scripts no FINAL do body: a página já existe quando eles rodam -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

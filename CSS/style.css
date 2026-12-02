@@ -1,0 +1,480 @@
+/* =====================================================
+   STYLE.CSS - Site do Satoru Gojo
+   Estratégia MOBILE-FIRST: o CSS normal vale para celular.
+   Os @media (min-width: ...) no final ajustam para telas maiores.
+   ===================================================== */
+
+/* ---------- 1. VARIÁVEIS (cores dos temas) ----------
+   Variáveis CSS começam com -- e são usadas com var().
+   Trocando o data-theme no <html>, trocamos todas as cores de uma vez. */
+img{
+  width: 50%;
+  height: 200px;
+  border-radius: 20px;
+}
+
+:root,
+[data-theme="escuro"] {
+  --fundo: #070b1a;
+  --fundo-card: #111833;
+  --texto: #eef4ff;
+  --texto-suave: #aab6d6;
+  --borda: #25305a;
+  --azul: #4cc9ff;
+  --vermelho: #ff4d6d;
+  --roxo: #a46bff;
+}
+
+[data-theme="claro"] {
+  --fundo: #f3f7ff;
+  --fundo-card: #ffffff;
+  --texto: #0d1530;
+  --texto-suave: #4a5578;
+  --borda: #cdd8f0;
+  --azul: #0a82c4;
+  --vermelho: #d62a4b;
+  --roxo: #7b3fe0;
+}
+
+/* ---------- 2. RESET E BASE ---------- */
+* {
+  box-sizing: border-box; /* padding não aumenta a largura do elemento */
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Hind", Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
+}
+
+h1, h2, h3 {
+  font-family: "Shippori Mincho", Georgia, serif;
+  line-height: 1.2;
+}
+
+h1 { font-size: 2.6rem; }
+h2 { font-size: 1.8rem; margin-bottom: 1rem; }
+h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+
+a { color: inherit; }
+
+/* Foco visível para quem navega pelo teclado (acessibilidade) */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+/* ---------- 3. CABEÇALHO E MENU ---------- */
+.cabecalho {
+  position: sticky;   /* fica grudado no topo ao rolar */
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1.2rem;
+  background: var(--fundo);
+  border-bottom: 1px solid var(--borda);
+}
+
+.logo {
+  font-family: "Shippori Mincho", Georgia, serif;
+  font-weight: 800;
+  font-size: 1.3rem;
+  text-decoration: none;
+}
+
+/* Botão hambúrguer (3 tracinhos) */
+.btn-menu {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+}
+.btn-menu span {
+  width: 26px;
+  height: 3px;
+  background: var(--texto);
+  transition: transform 0.3s, opacity 0.3s;
+}
+/* Quando o menu abre, os tracinhos viram um X */
+.btn-menu.aberto span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.btn-menu.aberto span:nth-child(2) { opacity: 0; }
+.btn-menu.aberto span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* No celular o menu fica escondido... */
+.menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.2rem;
+  background: var(--fundo);
+  border-bottom: 1px solid var(--borda);
+}
+/* ...e o JavaScript adiciona a classe "aberto" para mostrar */
+.menu.aberto { display: flex; }
+
+.menu a {
+  text-decoration: none;
+  padding: 0.4rem 0;
+  color: var(--texto-suave);
+}
+.menu a:hover, .menu a.ativo { color: var(--azul); }
+
+.btn-tema {
+  align-self: flex-start;
+  background: none;
+  border: 1px solid var(--borda);
+  color: var(--texto);
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+}
+.btn-tema:hover { border-color: var(--azul); }
+
+/* ---------- 4. BOTÕES ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+
+.btn-principal { background: var(--azul); color: #04101f; }
+.btn-secundario { background: transparent; border-color: var(--roxo); color: var(--texto); }
+
+/* ---------- 5. HERO (primeira tela) ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 3rem 1.2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.subtitulo { color: var(--azul); font-weight: 600; }
+.hero-texto p { margin: 0.8rem 0; max-width: 48ch; }
+.botoes { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.2rem; }
+
+/* O olho em SVG */
+.olho-svg {
+  width: min(100%, 340px);
+  height: auto;
+  filter: drop-shadow(0 0 25px var(--azul)); /* brilho azul em volta */
+}
+.cilios {
+  fill: none;
+  stroke: var(--texto);          /* branco no tema escuro, azul-marinho no claro */
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.palpebra {
+  fill: none;
+  stroke: var(--azul);
+  stroke-width: 3;
+}
+
+/* Piscar: o olho "achata" na vertical por um instante (scaleY) */
+.pisca {
+  transform-box: fill-box;       /* a origem da transformação é o próprio desenho */
+  transform-origin: center;
+  animation: piscar 5s infinite;
+}
+@keyframes piscar {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96%           { transform: scaleY(0.08); }
+}
+
+/* A íris se move suavemente quando o JavaScript muda o transform dela */
+#iris { transition: transform 0.15s ease-out; }
+
+/* Anel tracejado girando */
+.anel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: girar 12s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* Íris "respirando" */
+.iris-luz {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulsar 4s ease-in-out infinite;
+}
+@keyframes pulsar {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
+
+/* ---------- 6. SEÇÕES, GRADE E CARDS ---------- */
+.secao {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 1.2rem;
+}
+
+/* Grid: no celular, 1 coluna */
+.grade { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+
+.card {
+  background: var(--fundo-card);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 1.4rem;
+}
+.card p { color: var(--texto-suave); }
+.card-azul     { border-top: 4px solid var(--azul); }
+.card-vermelho { border-top: 4px solid var(--vermelho); }
+.card-roxo     { border-top: 4px solid var(--roxo); }
+
+/* ---------- 7. DEMO DO ROXO ---------- */
+.secao-roxo { text-align: center; }
+.secao-roxo p { color: var(--texto-suave); }
+
+.palco { position: relative; height: 200px; margin: 1rem 0 1.5rem; }
+
+.orb {
+  position: absolute;
+  top: 50%;
+  width: 90px;
+  height: 90px;
+  margin-top: -45px;
+  border-radius: 50%;
+  transition: left 1s ease, right 1s ease, opacity 0.6s ease, transform 0.8s ease;
+}
+.azul     { left: 15%;  background: var(--azul);     box-shadow: 0 0 40px var(--azul); }
+.vermelho { right: 15%; background: var(--vermelho); box-shadow: 0 0 40px var(--vermelho); }
+.roxo {
+  left: 50%;
+  margin-left: -45px;
+  background: var(--roxo);
+  box-shadow: 0 0 80px var(--roxo);
+  opacity: 0;
+  transform: scale(0);
+}
+
+/* Classe "juntou" (adicionada pelo JS): as bolas vão para o centro */
+.palco.juntou .azul     { left: calc(50% - 45px); opacity: 0; }
+.palco.juntou .vermelho { right: calc(50% - 45px); opacity: 0; }
+.palco.juntou .roxo     { opacity: 1; transform: scale(1.8); transition-delay: 0.8s; }
+
+/* ---------- 8. CTA (chamada para ação) ---------- */
+.cta {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 2.5rem 1.2rem;
+  text-align: center;
+  background: var(--fundo-card);
+  border: 1px solid var(--roxo);
+  border-radius: 16px;
+}
+.cta p { margin-bottom: 1.2rem; color: var(--texto-suave); }
+.cta h2 { margin-bottom: 1rem; }
+
+/* ---------- 9. PÁGINAS INTERNAS ---------- */
+.topo-pagina { text-align: center; padding: 3rem 1.2rem 1rem; }
+.topo-pagina p { color: var(--texto-suave); }
+
+.ficha { display: grid; gap: 0.6rem; }
+.ficha div {
+  background: var(--fundo-card);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+}
+.ficha dt { color: var(--azul); font-weight: 600; }
+
+/* ---------- 10. FORMULÁRIO ---------- */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.formulario label { font-weight: 600; margin-top: 0.6rem; }
+.formulario input, .formulario select, .formulario textarea {
+  width: 100%;
+  padding: 0.7rem;
+  background: var(--fundo-card);
+  color: var(--texto);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  font: inherit;
+}
+.erro { color: var(--vermelho); font-size: 0.9rem; min-height: 1.1rem; }
+.sucesso { color: var(--azul); font-weight: 600; margin-top: 0.6rem; }
+.formulario .btn { margin-top: 1rem; align-self: flex-start; }
+
+/* ---------- 11. RODAPÉ ---------- */
+.rodape {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem 1.2rem;
+  margin-top: 2rem;
+  border-top: 1px solid var(--borda);
+  color: var(--texto-suave);
+}
+.rodape a { display: block; text-decoration: none; }
+.rodape a:hover { color: var(--azul); }
+.rodape strong { color: var(--texto); display: block; margin-bottom: 0.3rem; }
+.legal { font-size: 0.85rem; }
+
+/* ---------- 12. BANNER DE COOKIES ---------- */
+.cookies {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1rem;
+  background: var(--fundo-card);
+  border: 1px solid var(--roxo);
+  border-radius: 12px;
+}
+.cookies[hidden] { display: none; } /* garante que o atributo hidden funcione */
+.cookies div { display: flex; gap: 0.6rem; }
+
+/* ---------- CARROSSEL ---------- */
+.carrossel {
+  position: relative;      /* as setas e bolinhas se posicionam em relação a ele */
+  overflow: hidden;        /* esconde os slides que estão fora da caixa */
+  border-radius: 16px;
+  border: 1px solid var(--borda);
+}
+
+.carrossel-trilho {
+  display: flex;                         /* coloca os slides lado a lado */
+  transition: transform 0.6s ease;       /* o deslize suave */
+}
+
+.slide {
+  min-width: 100%;                       /* cada slide ocupa a caixa inteira */
+  aspect-ratio: 16 / 9;                  /* proporção fixa: evita a página "pular" */
+  position: relative;
+  background: var(--fundo-card);         /* cor que aparece se a imagem não carregar */
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;                     /* preenche sem esticar a imagem */
+  display: block;
+}
+
+.slide figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2rem 5rem 1rem 1rem;
+  color: #ffffff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75)); /* escurece para o texto ler bem */
+}
+
+/* Setas */
+.seta {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.seta:hover { background: var(--azul); color: #04101f; }
+.seta-esq { left: 0.6rem; }
+.seta-dir { right: 0.6rem; }
+
+/* Bolinhas */
+.pontos {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.ponto {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+}
+.ponto.ativo { background: var(--azul); transform: scale(1.3); }
+
+
+
+
+/* ---------- 13. TELAS MAIORES (tablet e desktop) ---------- */
+@media (min-width: 768px) {
+  h1 { font-size: 3.6rem; }
+  h2 { font-size: 2.2rem; }
+
+  .btn-menu { display: none; }           /* some o hambúrguer */
+
+  .menu {                                /* menu vira uma linha horizontal */
+    display: flex;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0;
+    border: none;
+  }
+  .btn-tema { align-self: auto; }
+
+  .hero { flex-direction: row; align-items: center; justify-content: space-between; padding: 5rem 1.2rem; }
+  .olho-svg { width: 440px; }
+
+  .grade { grid-template-columns: repeat(3, 1fr); }
+  .grade-4 { grid-template-columns: repeat(2, 1fr); }
+
+  .ficha div { display: flex; gap: 1rem; }
+  .ficha dt { min-width: 160px; }
+
+  .rodape { grid-template-columns: 2fr 1fr 1fr; }
+  .legal { grid-column: 1 / -1; }
+
+  .cookies { flex-direction: row; align-items: center; justify-content: space-between; left: 2rem; right: 2rem; }
+}
+
+@media (min-width: 1000px) {
+  .grade-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ---------- 14. ACESSIBILIDADE: respeita quem não quer animações ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

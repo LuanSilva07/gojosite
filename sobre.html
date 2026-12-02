@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="escuro">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ficha e técnicas de Satoru Gojo: Azul, Vermelho, Roxo e Expansão de Domínio.">
+  <title>Sobre | Satoru Gojo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Shippori+Mincho:wght@700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="./CSS/style.css">
+</head>
+
+<body>
+
+  <header class="cabecalho">
+    <a href="index.html" class="logo">Satoru Gojo</a>
+    <button class="btn-menu" id="btnMenu" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="menu" id="menu">
+      <a href="index.html">Início</a>
+      <a href="sobre.html" class="ativo">Sobre</a>
+      <a href="contato.html">Contato</a>
+      <button class="btn-tema" id="btnTema" aria-label="Alternar tema claro e escuro">Tema</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Título da página -->
+    <section class="topo-pagina">
+      <h1 data-aos="fade-down">Sobre o Gojo</h1>
+      <p data-aos="fade-up">Ficha do personagem e suas principais técnicas.</p>
+    </section>
+
+    <!-- FICHA: uma lista de "campo / valor" -->
+    <section class="secao">
+      <h2 data-aos="fade-up">Ficha</h2>
+      <dl class="ficha" data-aos="fade-up">
+        <div>
+          <dt>Nome</dt>
+          <dd>Satoru Gojo</dd>
+        </div>
+        <div>
+          <dt>Obra</dt>
+          <dd>Jujutsu Kaisen, de Gege Akutami</dd>
+        </div>
+        <div>
+          <dt>Profissão</dt>
+          <dd>Professor na Escola Técnica de Jujutsu de Tóquio</dd>
+        </div>
+        <div>
+          <dt>Poder principal</dt>
+          <dd>Seis Olhos e técnica Ilimitado</dd>
+        </div>
+        <div>
+          <dt>Marca registrada</dt>
+          <dd>Cabelo branco e venda preta nos olhos</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- TÉCNICAS: o id="tecnicas" permite o link sobre.html#tecnicas -->
+    <section class="secao" id="tecnicas">
+      <h2 data-aos="fade-up">Técnicas</h2>
+      <div class="grade grade-4">
+        <article class="card card-azul" data-aos="flip-left">
+          <h3>Azul</h3>
+          <p>Cria uma força de atração que puxa tudo para um ponto.</p>
+        </article>
+        <article class="card card-vermelho" data-aos="flip-left" data-aos-delay="150">
+          <h3>Vermelho</h3>
+          <p>Faz o contrário: cria uma força de repulsão que empurra tudo para longe.</p>
+        </article>
+        <article class="card card-roxo" data-aos="flip-left" data-aos-delay="300">
+          <h3>Roxo</h3>
+          <p>Mistura Azul e Vermelho e apaga tudo que está no caminho.</p>
+        </article>
+        <article class="card" data-aos="flip-left" data-aos-delay="450">
+          <h3>Vazio Ilimitado</h3>
+          <p>Expansão de Domínio que prende o alvo em um excesso de informação.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao">
+      <h2 data-aos="fade-up">Galeria</h2>
+
+      <div class="carrossel" id="carrossel" data-aos="fade-up" role="region" aria-roledescription="carrossel"
+        aria-label="Galeria do Gojo">
+
+        <!-- A fileira que desliza. Cada <figure> é um slide -->
+        <div class="carrossel-trilho" id="trilho">
+          <figure class="slide">
+            <img src="./IMG/gojo1.png" alt="Descreva aqui a imagem 1" loading="lazy">
+            <figcaption>Satoru Gojo</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="./IMG/gojo5.webp" alt="Descreva aqui a imagem 2" loading="lazy">
+            <figcaption>Vazio Roxo</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="./IMG/gojo7.jpg" alt="Descreva aqui a imagem 3" loading="lazy">
+            <figcaption>Gojo</figcaption>
+          </figure>
+        </div>
+
+        <!-- Setas -->
+        <button class="seta seta-esq" id="anterior" aria-label="Imagem anterior">&#10094;</button>
+        <button class="seta seta-dir" id="proximo" aria-label="Próxima imagem">&#10095;</button>
+
+        <!-- As bolinhas são criadas pelo JavaScript -->
+        <div class="pontos" id="pontos"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <div>
+      <strong>Satoru Gojo Fã Site</strong>
+      <p>Projeto de curso feito por Luan.</p>
+    </div>
+    <div>
+      <strong>Links</strong>
+      <a href="index.html">Início</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="contato.html">Contato</a>
+    </div>
+    <div>
+      <strong>Redes</strong>
+      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <p class="legal">Site feito por fã, sem fins lucrativos. Satoru Gojo e Jujutsu Kaisen pertencem a Gege Akutami,
+      Shueisha e MAPPA.</p>
+  </footer>
+
+  <div class="cookies" id="cookies" hidden>
+    <p>Usamos cookies para lembrar o tema que você escolheu. Aceita?</p>
+    <div>
+      <button class="btn btn-principal" id="aceitar">Aceitar</button>
+      <button class="btn btn-secundario" id="recusar">Recusar</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
